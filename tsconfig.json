@@ -3,6 +3,14 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "paths": {
+      "@auth/*": ["./src/app/auth/*"],
+      "@dashboard/*": ["./src/app/panel-admin/*"],
+      "@products/*": ["./src/app/products/*"],
+      "@store/*": ["./src/app/store-front/*"],
+      "@shared/*": ["./src/app/shared/*"]
+    },
+
     "strict": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
