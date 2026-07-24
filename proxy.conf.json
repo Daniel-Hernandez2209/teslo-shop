@@ -1,6 +1,6 @@
 {
   "/api": {
-    "target": "https://crispy-space-winner-45v6jxxjgp5fq49v-3000.app.github.dev/",
+    "target": "{{environment.baseUrl}}",
     "secure": false,
     "changeOrigin": true
   }

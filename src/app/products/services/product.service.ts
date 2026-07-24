@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { ProductsResponse } from '@products/interfaces/product.interface';
+import { Product, ProductsResponse } from '@products/interfaces/product.interface';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
@@ -19,20 +19,16 @@ export class ProductService {
   getProducts(options: options): Observable<ProductsResponse> {
     const { limit = 9, offset = 0, gender = '' } = options;
 
-    return this.http
-      .get<ProductsResponse>(`/api/products`, {
-        params: {
-          limit,
-          offset,
-          gender,
-        },
-      })
-      .pipe(tap((response) => console.log(response)));
+    return this.http.get<ProductsResponse>(`/api/products`, {
+      params: {
+        limit,
+        offset,
+        gender,
+      },
+    });
   }
 
-  getProductByIdSlug(IdSlug: string): Observable<ProductsResponse> {
-    return this.http
-      .get<ProductsResponse>(`/api/products/${IdSlug}`)
-      .pipe(tap((response) => console.log(response, 'getProductByIdSlug')));
+  getProductByIdSlug(IdSlug: string): Observable<Product> {
+    return this.http.get<Product>(`/api/products/${IdSlug}`);
   }
 }

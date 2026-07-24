@@ -1,3 +1,3 @@
 export const environment = {
-  baseUrl: 'https://crispy-space-winner-45v6jxxjgp5fq49v-3000.app.github.dev/',
+  baseUrl: 'https://refactored-yodel-x7px5jj544v36v6-3000.app.github.dev/',
 };

@@ -10,7 +10,10 @@
   </figure>
 
   <div class="card-body p-4 gap-1">
-    <h2 class="card-title text-base font-semibold line-clamp-1">
+    <h2
+      class="card-title text-base font-semibold line-clamp-1 hover:underline cursor-pointer"
+      [routerLink]="['/product', product().slug]"
+    >
       {{ product().title }}
     </h2>
 
