@@ -1,6 +1,6 @@
 {
   "/api": {
-    "target": "{{environment.baseUrl}}",
+    "target": "https://refactored-yodel-x7px5jj544v36v6-3000.app.github.dev/",
     "secure": false,
     "changeOrigin": true
   }
