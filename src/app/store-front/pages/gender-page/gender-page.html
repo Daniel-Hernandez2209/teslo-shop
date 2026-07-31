@@ -1,6 +1,10 @@
 <div class="mt-2">
   <h1 class="font-sans text-3xl font-bold">productos</h1>
   <h2 class="text-xl mb-5">Genero:{{ gender() }}</h2>
+  <app-pagination
+    [pages]="productsResource.value()?.pages ?? 0"
+    [currenpage]="paginationService.currenPage()"
+  />
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
     @for (product of productsResource.value()?.products; track product.id) {

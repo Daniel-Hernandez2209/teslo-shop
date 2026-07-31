@@ -1,6 +1,6 @@
 {
   "/api": {
-    "target": "https://refactored-yodel-x7px5jj544v36v6-3000.app.github.dev/",
+    "target": "http://127.0.0.1:3000/",
     "secure": false,
     "changeOrigin": true
   }

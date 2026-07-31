@@ -6,7 +6,7 @@
     @for (item of images(); track $index) {
       <div class="swiper-slide">
         <img
-          [src]="'api/files/product/' + (item | productImagePipe)"
+          [src]="'/api/files/product/' + (item | productImagePipe)"
           alt="Product Image"
           class="w-full h-full object-cover"
         />
