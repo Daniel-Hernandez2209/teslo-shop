@@ -61,7 +61,14 @@
       </li>
     </ul>
   </div>
-  <div class="navbar-end">
-    <a class="btn">Button</a>
+  <div class="navbar-end gap-4">
+    @if (authService.useStatus() === 'authenticated') {
+      <button class="btn btn-ghost">{{ authService.user()?.fullName }}</button>
+      <button class="btn btn-error btn-sm" (click)="authService.logout()">Cerrar sesión</button>
+    } @else if (authService.useStatus() === 'unauthenticated') {
+      <button class="btn btn-ghost" routerLink="auth/login">Iniciar sesión</button>
+    } @else {
+      <button class="btn btn-ghost">...</button>
+    }
   </div>
 </div>
