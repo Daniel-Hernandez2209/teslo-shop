@@ -14,9 +14,6 @@ export class LoginPage {
   router = inject(Router);
   authService = inject(AuthService);
   hasError = signal(false);
-  hasposting = signal(false);
-
-  baseUrl = environment.baseUrl;
 
   loginForm = this.fb.group({
     email: ['', [Validators.required, Validators.email]],

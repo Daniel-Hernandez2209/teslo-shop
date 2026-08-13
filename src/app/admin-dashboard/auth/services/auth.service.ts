@@ -35,6 +35,16 @@ export class AuthService {
       catchError((err: any) => this.handleAuthError(err)),
     );
   }
+  register(fullName: string, email: string, password: string): Observable<boolean> {
+    return this.http.post<Auth>(`${baseUrl}api/auth/register`, { fullName, email, password }).pipe(
+      map((resp) => this.handleAuthSuccess(resp)),
+      map(() => {
+        console.log(fullName, email, password);
+        return true;
+      }),
+      catchError((err: any) => this.handleAuthError(err)),
+    );
+  }
   checkStatus(): Observable<boolean> {
     const token = localStorage.getItem('token');
     if (!token) return of(false);
