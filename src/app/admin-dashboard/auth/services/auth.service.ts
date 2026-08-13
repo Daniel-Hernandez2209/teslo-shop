@@ -23,11 +23,11 @@ export class AuthService {
 
   useStatus = computed<UseStatus>(() => {
     if (this._useStaus() === 'checking') return 'checking';
-    if (this._useStaus() === 'authenticated') return 'authenticated';
+    if (this._user()) return 'authenticated';
     return 'unauthenticated';
   });
   user = computed<User | null>(() => this._user());
-  token = computed<string | null>(() => this._token());
+  token = computed(this._token);
 
   login(email: string, password: string): Observable<boolean> {
     return this.http.post<Auth>(`${baseUrl}api/auth/login`, { email, password }).pipe(
@@ -47,7 +47,10 @@ export class AuthService {
   }
   checkStatus(): Observable<boolean> {
     const token = localStorage.getItem('token');
-    if (!token) return of(false);
+    if (!token) {
+      this.logout();
+      return of(false);
+    }
 
     return this.http.get<Auth>(`${baseUrl}api/auth/check-status`).pipe(
       map((resp) => this.handleAuthSuccess(resp)),
