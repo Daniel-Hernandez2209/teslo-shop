@@ -9,6 +9,10 @@ export const routes: Routes = [
     canMatch: [notAutenticatedGuard],
   },
   {
+    path: 'admin',
+    loadChildren: () => import('./panel-admin/admin-dashboard-routes'),
+  },
+  {
     path: '',
     loadChildren: () => import('./store-front/store-front.routes'),
   },

@@ -62,6 +62,9 @@
     </ul>
   </div>
   <div class="navbar-end gap-4">
+    @if (authService.isAdmin()) {
+      <a routerLink="/admin" class="btn btn-accent">panel administrativo</a>
+    }
     @if (authService.useStatus() === 'authenticated') {
       <button class="btn btn-ghost">{{ authService.user()?.fullName }}</button>
       <button class="btn btn-error btn-sm" (click)="authService.logout()">Cerrar sesión</button>

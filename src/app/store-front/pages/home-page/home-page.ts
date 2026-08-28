@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
 import { ProductCard } from '@products/components/product-card/product-card';
 import { ProductService } from '@products/services/product.service';
 import { Pagination } from '@shared/components/pagination/pagination';
@@ -15,7 +14,6 @@ import { PaginationService } from '@shared/components/pagination/pagination.serv
 })
 export class HomePage {
   productService = inject(ProductService);
-  activatedRoute = inject(ActivatedRoute);
   paginationService = inject(PaginationService);
 
   // currenPage = toSignal(

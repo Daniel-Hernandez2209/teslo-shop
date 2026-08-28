@@ -28,9 +28,12 @@ export class AuthService {
   });
   user = computed<User | null>(() => this._user());
   token = computed(this._token);
+  isAdmin() {
+    return this._user()?.roles.includes('admin');
+  }
 
   login(email: string, password: string): Observable<boolean> {
-    return this.http.post<Auth>(`${baseUrl}api/auth/login`, { email, password }).pipe(
+    return this.http.post<Auth>(`api/auth/login`, { email, password }).pipe(
       map((resp) => this.handleAuthSuccess(resp)),
       catchError((err: any) => this.handleAuthError(err)),
     );
@@ -39,7 +42,6 @@ export class AuthService {
     return this.http.post<Auth>(`${baseUrl}api/auth/register`, { fullName, email, password }).pipe(
       map((resp) => this.handleAuthSuccess(resp)),
       map(() => {
-        console.log(fullName, email, password);
         return true;
       }),
       catchError((err: any) => this.handleAuthError(err)),

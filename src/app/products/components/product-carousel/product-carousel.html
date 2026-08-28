@@ -11,6 +11,14 @@
           class="w-full h-full object-cover"
         />
       </div>
+    } @empty {
+      <div class="swiper-slide">
+        <img
+          [src]="null | productImagePipe"
+          alt="Product Image"
+          class="w-full h-full object-cover"
+        />
+      </div>
     }
   </div>
   <!-- If we need pagination -->
